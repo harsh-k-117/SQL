@@ -7,6 +7,7 @@ This repository contains my solutions, queries, and practice exercises for **Str
 * SQL
 * MySQL / PostgreSQL
 * Database Management Systems
+* LeetCode
 * Git
 * GitHub
 * VS Code
