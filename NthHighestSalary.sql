@@ -57,3 +57,22 @@ insert into Employee (id, salary) values ('1', '100');
 insert into Employee (id, salary) values ('2', '200');
 insert into Employee (id, salary) values ('3', '300');
 
+CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
+BEGIN       #Made a different variable "M" as the problem itself throws and error if "N-1" is used
+DECLARE M INT;
+SET M = N-1;
+  RETURN (
+    SELECT DISTINCT salary
+    FROM Employee
+    ORDER BY salary DESC
+    LIMIT M, 1
+  );
+END
+
+SELECT getNthHighestSalary(2);
+
+TRUNCATE TABLE Employee;
+INSERT INTO Employee (id, salary) VALUES (1, 100);
+
+--returns null
+SELECT getNthHighestSalary(2);      
